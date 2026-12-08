@@ -33,11 +33,14 @@ jobs:
         with:
           # Deploy đúng phiên bản code đã được kiểm thử
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
 
       - name: Kiểm tra đã cấu hình khóa Cloudflare
         run: |
